@@ -14,7 +14,6 @@
 [![Email](https://img.shields.io/badge/Email-Say%20Hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dekshith.m1404@gmail.com)
 [![Resume](https://img.shields.io/badge/Resume-Download-1e3a8a?style=for-the-badge&logo=readme&logoColor=white)](https://dekshith.aiwindia.com/Dekshith_M_Resume.pdf)
 
-<img src="https://komarev.com/ghpvc/?username=Dekshith14&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views" />
 
 </div>
 
