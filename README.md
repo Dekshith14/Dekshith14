@@ -108,7 +108,7 @@ Software engineer based in **Bengaluru, India**, focused on **Full-Stack Develop
 | 🎙️ **[Ingenium](https://ingenium-ai.vercel.app/)** | AI-powered interview platform | LLM integration, sandboxed code execution |
 | 📦 **[Allo](https://allo-kappa.vercel.app/)** | Multi-warehouse inventory system | Distributed inventory locking |
 | ⚡ **[Serverless Engine](https://serverless-platform.onrender.com)** | Serverless execution platform | Runtime architecture |
-| 📝 **Collab Editor** | Real-time collaborative editor | Realtime sync engine |
+| 📝 **[Meritex](https://meritex.vercel.app/)** | Aptitude assessment platform | Automated evaluation, question randomization, performance analytics |
 
 *Detailed case studies are available on my [portfolio →](https://dekshith.aiwindia.com/)*
 
