@@ -1,0 +1,125 @@
+{
+  "username": "Dekshith14",
+  "name": "DEKSHITH",
+  "fullName": "Dekshith M",
+  "role": "Software Engineer · Full-Stack, Cloud & AI Systems",
+  "location": "Bengaluru, India",
+  "avatar": {
+    "light": "profile/keystone-light-transparent.png",
+    "dark": "profile/keystone-dark-transparent.png"
+  },
+  "about": [
+    {
+      "message": "feat(erp): shipping construction ERP modules at AIW India",
+      "date": "2026-06"
+    },
+    {
+      "message": "perf(ui): optimizing enterprise UI & API caching at Progress",
+      "date": "2026-05"
+    },
+    {
+      "message": "feat(ai): built Ingenium AI interview platform & code sandbox",
+      "date": "2026-01"
+    },
+    {
+      "message": "feat(ml): automated HAL aircraft pipelines & failure models",
+      "date": "2024-05"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Prisma", "icon": "prisma" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Vercel", "icon": "vercel" },
+    { "name": "PyTorch", "icon": "pytorch" },
+    { "name": "Supabase", "icon": "supabase" }
+  ],
+  "projects": [
+    {
+      "name": "Ingenium",
+      "url": "https://ingenium-ai.vercel.app/",
+      "description": "AI-powered interview platform with Groq Llama 3.3 and sandboxed multi-language code execution.",
+      "language": "TypeScript",
+      "tags": ["AI / LLM", "Sandbox", "Next.js"]
+    },
+    {
+      "name": "Allo",
+      "url": "https://allo-kappa.vercel.app/",
+      "description": "Multi-warehouse inventory system engineered with distributed inventory locking.",
+      "language": "TypeScript",
+      "tags": ["Distributed", "Postgres", "ERP"]
+    },
+    {
+      "name": "Serverless Engine",
+      "url": "https://serverless-platform.onrender.com",
+      "description": "Serverless execution platform built around isolated runtime architecture.",
+      "language": "Python",
+      "tags": ["Runtime", "Docker", "Cloud"]
+    },
+    {
+      "name": "Meritex",
+      "url": "https://meritex.vercel.app/",
+      "description": "Aptitude assessment platform with automated evaluation, randomization, and analytics.",
+      "language": "JavaScript",
+      "tags": ["EdTech", "Analytics", "Web"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "handle": "dekshith.aiwindia.com",
+      "url": "https://dekshith.aiwindia.com/",
+      "icon": "vercel"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@Dekshith14",
+      "url": "https://github.com/Dekshith14",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "dekshith-m",
+      "url": "https://linkedin.com/in/dekshith-m-68b09719b/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "dekshith.m1404",
+      "url": "mailto:dekshith.m1404@gmail.com",
+      "icon": "gmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "accent": "#E1141A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "logoNeutral": ["#F1E2DD", "#EAD3CC", "#D2B8B2", "#A98F8B", "#6D504E", "#3A2021", "#1E0B0C"],
+      "logoAccent": ["#F7C6BF", "#F49E94", "#F06E65", "#E1141A", "#C41016", "#9A0B10", "#73080C"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "accent": "#FF5A5E",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "logoNeutral": ["#24100F", "#3A2021", "#5E3E3D", "#8A6D69", "#B59C97", "#D9C7C1", "#FBF3EC"],
+      "logoAccent": ["#5A0D12", "#7C0F15", "#9A1218", "#C4141A", "#E1141A", "#F04448", "#FF5A5E"]
+    }
+  }
+}

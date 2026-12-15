@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="176" viewBox="0 0 630 176" role="img" aria-label="Meritex — Aptitude assessment platform with automated evaluation, randomization, and analytics.">
+  <title>Meritex — Aptitude assessment platform with automated evaluation, randomization, and analytics.</title>
+  <defs>
+    
+  </defs>
+  <style>
+    @font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url(data:font/woff2;base64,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) format('woff2');
+}
+    svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    
+    .cardIn {
+      animation: cardReveal 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes cardReveal {
+      0%, 2% { opacity: 0; transform: translateY(6px); }
+      10%, 86% { opacity: 1; transform: translateY(0); }
+      95%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect x="0.75" y="0.75" width="628.5" height="174.5" rx="12" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  
+    <g class="cardIn" style="animation-delay:0.48s">
+      <rect x="28" y="26" width="12" height="12" rx="2.5" fill="#5A0D12"/>
+      <text x="50" y="38" font-size="18.5" font-weight="700" fill="#FBF3EC">Meritex</text>
+      <text x="602" y="38" text-anchor="end" font-size="16" font-weight="700" fill="#FF5A5E">↗</text>
+
+      <text x="28" y="69" font-size="13.5" fill="#A98F8B">Aptitude assessment platform with automated evaluation,</text><text x="28" y="91" font-size="13.5" fill="#A98F8B">randomization…</text>
+
+      
+        <rect x="28" y="128" width="65.6" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="60.8" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A98F8B">EdTech</text>
+      
+        <rect x="103.6" y="128" width="88.4" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="147.8" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A98F8B">Analytics</text>
+      
+        <rect x="202" y="128" width="58.0" height="24" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+        <text x="231.0" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A98F8B">Web</text>
+      
+
+      <g transform="translate(602, 144)">
+        <rect x="-96" y="-10" width="10" height="10" rx="2.5" fill="#9A1218"/>
+        <text x="0" y="0" text-anchor="end" font-size="12.5" font-weight="700" fill="#FBF3EC">JavaScript</text>
+      </g>
+    </g>
+  
+</svg>
