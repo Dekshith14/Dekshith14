@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="296" height="92" viewBox="0 0 296 92" role="img" aria-label="LinkedIn (dekshith-m)">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="84" viewBox="0 0 300 84" role="img" aria-label="LinkedIn (dekshith-m)">
   <title>LinkedIn (dekshith-m)</title>
   <defs>
     
+    <clipPath id="pillClip">
+      <rect x="1" y="1" width="298" height="82" rx="41"/>
+    </clipPath>
+    <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E0B0C"/><stop offset="14%" stop-color="#FBF3EC"/><stop offset="48%" stop-color="#C9B2AC"/><stop offset="60%" stop-color="#E1141A"/><stop offset="78%" stop-color="#FBF3EC"/><stop offset="100%" stop-color="#8A6F6B"/>
+    </linearGradient>
+    <radialGradient id="iconAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E1141A" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#E1141A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="innerSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.04"/>
+    </linearGradient>
+  
   </defs>
   <style>
     @font-face {
@@ -10,40 +26,40 @@
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url(data:font/woff2;base64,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) format('woff2');
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAP8ABAAAAAACCgAAAOiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVF4AZBEICoQgg0ILGgABNgIkAzAEIAWEPgcgDAcblgZRFFEl++Igk+tnMcSsFVPo0nR7OkTTN4hRg61x68cRW7+z4Pk+r/7cl3TXdDKgdmL3EJkPailiTe0hrMgcze0e80QdkEyaJEYSsYlYqeRMhIfP2/vbiEewCzCIBjTsLvBEIolS7u73P4A67NQSrB84proob620Aa2NhxVtXSIziKb1K01HM3wMupscqKtHI8AbAAjhIgQcCeIxRJv7oK12cYAEHWDbARPEXLjQ7UuLsFXIAdmteUkKtp1gQ6Ws8ZQMicMNegb0wjspQu+glx6ykhN1qx4ATZtl0g83oODii4sfqHEAcIF4av37/wftl+x46Hl6F1RXD0C8KCG8KBAsDJKFruG8jYCRJyEjP0SqohiNUOEPAAI0oEKXlaBeQDV3ygTkA6CAdrBO8Oci2gH+CsIg3tQCQyBRUwdGX9edcMwOW22zJeG/V0ja+QHwBhAOMMBacMa4gi2so6i0kwhHcGTE2xnmG2kYPqHeppgOQ3wwdJMCYerfM3DxHZFZd80lt8k0u4mpG2JkzbzVbcldkVl3jMW3YObtGTIqpZHb4N1uM5dcjTNv3eqNzT7mNoBm81G71iuzu9mjp9HNqPkx03fPKkObdWNhWI1efM6pz3eXnWXmmZHWuvx11vzka5n8wMJGC9NlDRnbb1f/wWM7qzsayoODZerOXg+MDAyu6KhPaSmsqClfX05oC4s8Ve717mqyXJ4BObn9KmqE3L4Dcjzpvu6B3fLEr1ldlvuV5lU9pT2tMsXjrikv89R4Yhx0tS532NJvnbTo/8CGUTteDD/hOB03csdXaY/UXiODkj0ttTWdA4f2mNRrRMn7/EJ3lbsfWQsTOmJirYQEKzamA5WKE3Bi+vGtDoCuoLI0l3mNACpfLy9PXNLfr/QbNaFp7wAPb+zfDO7+4NrnXwM7S/XQXgAnBUDwu83qmED8x8aA+GrvroVbBBSAFq8j8A183BqA1wjwtoqXI5wE/v00CpgW00hzAWf8rMgi2p+s+LpC1pT6knXZWLJDpAXJKVOFTcBbKFnH1xWyH96M/5Q/KWDRKAiqKRtBJqCcMQQcnm2GYcOZCAKVZUmj0rTsMDgOGcF0wjBZBBpVSV9bX09vu6nEuZVUGybKyAxudHlvY/gLOyc0uoD5xVxJXzfylBw6QGaEJy/bMGlEDGrrsjGHjacxF+mqR3pseqN+qKODI0xem4PURtEoOi6Qdof7bqwmzJfMHqoPEPknwp43fRkA) format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
   font-weight: 700;
   font-display: block;
-  src: url(data:font/woff2;base64,d09GMgABAAAAAAgQABAAAAAAEKgAAAe2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiwbHhyHGgZgP1NUQVRMAHQRCAqOCIpLCz4AATYCJAN4BCAFhCYHIAwHG5UNIwN1enCam+wvEngiYn/UA3hRuVoFkTh8qOh8Fzp6n4y3OTiC/Whr5BpYM0LwlA//f1rn3vcalUqTV71RagZVCvvuOrNwRlDbVWb8tUQHFs/zf8P7Xp0II+gEGETJNB/4gGZjHNgA9xe35UvoDQhdNP6eEZ907Pk5vdfyuyIIMyQlEh5b0kCJ/bFjoYA0G9XlfzzA1Fqrt5hbvsiQIH5qovumLGqHqE2XZJFSTDWSiTQaqVN6YVtOPNRmVC3IxJ67/34cBGADAACCsEUQMK4AQU4DKCgpkd1gLIEMD8BrAdhwjdWBLu93N7I+2PFAjqIcgQKlQlkugPwH6KOxh8Hl7m/ugR2AUAFsABwrUgq27Dly4cGLkrp3eq5Q062d3Y9bQNPpX9XkVf/KH4jL9lQRI/3LCb8UCvZaz+x9TUqkIgBChpCgCEIyrdAf2JIMIAeuR5BaBgI+mJhrScBS9fl47+jvQhpLO3SmZOo9eE/TAtCNWaljFCuAAw5AGg9qKEAQgPuNgIYnsnSAW1BjD+qh7sRzdUvJKxyjqjoADskNilEKdMONbfMH0pCXLpzAzpV3gKcDnCnYy9/uxHfajl2KcgpwsSk0sxahBw2B/1Ra6dJPC86BJNmwsko6SddPIs7ONgKsCUqgwBm7ETeeAy8GsMEpnYAA8Yy7IazdiRPkqipE/MHUf0KAPG1IHXAA8Y3CywYtJ3shLfP1zcRJSDA2Vnr06GvD8cNlsx8MkUjxelbChWvR6NKoUETpTKHqblxCuXbFTnzwraAWVkBfrQCQA3OTC+FJBSjInSITC2ZvAFYTsOnFfwRsm9EIIJ8vA13pOEBghTwoQQEuFAuo82zvYATAn2fPSuxBuOBxCBoHAAABUADIQi1AT4D+AAAFcAAXHAKmvIbzOODwBEGyGLXq1K0PG8KCcYsOo17Di9hZxphVVlhpxlwSoUMQZMjeb6gAQCJgIpAR6BvgAXBBpqMonsYNkfAUByBoAWGFb5aDzeJu56VwV9hOdJtuZg7VZTLeXi6xt7dJikns5LyShwcU1JYoTKuUoSmCWWbKsA2JxMwEMUFHmFHRyQic5BOJXzU3ED07O2iSKlP/gdK4EZNtyNGomtdzmSUsrvlJSGl6iZ+6GV1NkaJLz1dHgUzjWPyJhAX2aqoD1navKRXThkfqozipeG9ZLEucVpw+9fEp8vpsfXCqxiCyy/Y/IgItG5K0CoUgNBUpIpSy4dcqcAIYYTvPVBWVFFaZNHfofkzdm3HGoT1OsU7CIHGuq1mlSXxvNwhpXZWtuOC6atsn2vIUJ9fx2reuh2l7V6ooSxNHgRCeZZLEmUwioqCYvDJK9ulquqtCo0tLF6qlLgxnOYc7c5sadqlewfMds/6lLzUB0O+TtvzGz7dSXqooPcLeTWiibOCnvnmvisP1xUOjfdzUFs3wQhS1DDYsaGweLNblG7UWH+7jpabxdzuVFm2+0b07NDPCHJEZGloeaY4sh0ZuaI+KbUgzpwlyHWfQt/U+Q3PxhPh3YyYndr9na3i3xFmniquJjjbFuZ4jyB03jdAOP6UuL0df2NBd3WmqCY8KCc6IrIBx6JB206B6ZOsQCsZN08s/+3f6Bvlm71mfnS+/gEixLduVBMdM0oRmJBX4HdYbnBKRkJO2rm+l91R3txnKlVUrlSZ39142PnLFdzu9f1Q3WUrthEiD2uR5W9QE/6n2+XC9Vl5rU56Vndte0irW9BZyOlPgNn9xSp9K6VVqkDfa1hhzCnoqutCRX1Ge67BgcMGyqcv+HPzTITJi4SCmVVkqg+aAVrHFSgS7Jm8/qwfYUuwbhq4S7dSuOWxOKw7SnBE20qpRB9XC0W/LyTm/p2svrtl0Yt7Ijd/Yb6M3EF7gfy7g3MT5Q6Nz7Bz3oC59RjwrItivnHDu1pP+Zc4GpveriLAZhtgB/4VJqoHBagf4d+oWDWrvFJu91t/v2NrDwpIbjLDlzMKqP5zg2mb+0pxPmHhTXeLjU6JWCVoVCAWLg43eiGQRIzfCDt1k0axtj4MwWlTW6Hu4uWxIPVrdg9OLNsaxwdbT9fLTke93Wjwjzhu78c7gO2O3fwx1sDOBZyYg/6egX07UmLyVUCZ26TWTtFliaPCpH3Oz7fhwakd7djjP4I8pH4ljvr5jYvEloCKkACRQOnXFPgRgRGYZzDkdhwCg0fy3low59faJD2UcdwUAjv+xcWm18/Hf7j1NpG71Zu4aQoICAAI/GRE9N7ReOQ4B4lSgagWqDGhXN4BcvBEU8COXgBZMwabDV1Pt5ycgOmyB1ou54pe3KNxVgTvYYtnTVEPlXl7JAIx/GwACUJlDZoTkkXbHoQBrZhwyywFYnKHuhNIxd0rG4s6J9rk7T9TgbsWLwU0igJ8/Athwc5dAxuJuDxuKv5EDFIAi/Xo16pOFadSjU7NyrTq168Bka8WkG9KoU59hufr16RckXb8eLcq0GjKsU78+gnCRwQhHGMIchQLoC2iOhQkA04sO35CRtT881NKiAbyDoVehPhg31CABJRPQ2oEHRAUYAqILrWh2RWl4oyI60I8hFHdiSMQwMEDxCDnHtaNzk4IhmhCM5s/bV8gN+hvyiumTwOHk9LpVOKIiKP2NvP5s5mcA) format('woff2');
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAPoABAAAAAAB/gAAAOOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAZBEICoQcgzsLGgABNgIkAzAEIAWEJgcgDAcbZQZRFDEm+5lg0+lbYBFaDqM0AQ9jWctqxLim0Z8MLwR5CeJ7nbbvy/HYkoMMh0DOAXFN2ANSSd1NdLWme0HwdBNFIBMFXAT1hLcPm4Iw1ao8fN7e33YjHEEXYDAKaNhd4IkEYAF19/sfIB/2xOX4f4uuaZ2HGUdz2po21rKAIo8mSE9/7/kDpVHgCQYADWMXtESVCHAAACHshCRxYDrQhWhge931M+RYAKYJ0EDlWEt8ni+ZBFSAHN2vuAJME8GAYVlTVA9yk4ctAWAjrBQRurCUvuqaKepRfQGab8vJPCoABTvTUvzFpg2AwyKI+r/rCbRfhhHY+/451FCvQIQ0IWwU8JEAMRL3GIsYMO6SPeaO8JGiESo8AECAAkhX10BNQH0AFNCAjyQBPlI6AB5qkiDCyTWdzSVSAdXea/5yyQWH7HfAvoSpV0iauANwAAgA6GA7OK/GfXScoKg0EcdABEjIYfV3C9J1Vz+HIYamiyu6MjBcDIsrvZzPRJY9NzqfkmT0FsOii5689Envzsciyx7pzgew9OEw57MODlp8Co78gtF5O9h48mSAGu4zrovFlJGt9O2n99ZFBqNg9IzStY4FNcF5Q/fdLJ67ztJr/Sdv69omjnvPZsyrRaPzZvLf3n3ktKE7ho2Y1qOmvaX6Wqi2fO+iV/PHhVyrbm/xn5DRkO3MbsjI6JPjzOlDir1uTG7B0EpnJbEZqbra0SnjjugRXzQ/P6lkwgLXuvk9vWvCCgfm5S0q9P0ktEy/VX1qWvi5s9PpeLVofZ9Vz9efsJ8O3rTqc58vtMbNHxcVUtPWXNtt6IQB4xYNzMpNT6vP6UvysrgLkZEX4vDLqDisgBXDS77rAtACKk3z0rQIoPIs3ksnzRriXvIvp2k/AF4/OrkXPP7qwe+X2My2GqD9IqwUAMErjqnZgHfVj8CYdUfpy6cDmMje/Bq4B27qALz69cItbM6xrpnqNAoYnDTS7MA1HxJGhPhnFJtrjCbPH2MRR2JcBNnTVjE6CgEHP8aKzTXGHQf9N/KgALpDPplwQmQem+qNzmaykDMdWYvIbELsBhLQyBryaF7pIjEbEri5sbmZ2cAo5xj3dj25pbO15YJuvPv0yxso8Cs6SpWbmzpJ7rkA6HtsUMu9CHLoVIRbuSAWFOFv1WUhJBBbmJgw2YjlQjGmQr6JdujkiOWeJNM6c5Q5QHReCnPVUhsAAA==) format('woff2');
 }
     svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     
-    .lnkSq {
-      animation: lnkPop 11s ease infinite;
+    .auraRing {
+      transform-origin: 150px 42px;
+      animation: auraSpin 7s linear infinite;
+      animation-delay: -2.80s;
     }
-    @keyframes lnkPop {
-      0%, 4% { opacity: 0.35; }
-      14%, 86% { opacity: 1; }
-      95%, 100% { opacity: 0.35; }
+    @keyframes auraSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
-  
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      .auraRing {
         animation: none !important;
-        transition: none !important;
+        transform: rotate(22deg);
       }
     }
+  
   </style>
-  <rect x="0.75" y="0.75" width="294.5" height="90.5" rx="12" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
-  
-    <rect x="20" y="21" width="50" height="50" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-    <g transform="translate(32.0, 33.0) scale(1.0833)" style="color:#E1141A"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.2"/><path d="M8 10.5v6"/><circle cx="8" cy="7.5" r="0.6" fill="currentColor" stroke="none"/><path d="M12 16.5v-6m0 2c0-1.4 1.1-2.3 2.5-2.3 1.4 0 2 1 2 2.4v3.9"/></g></g>
-    <text x="86" y="42" font-size="16" font-weight="700" fill="#1E0B0C">LinkedIn</text>
-    <text x="86" y="62" font-size="12" fill="#7A5E5A">dekshith-m</text>
-    <rect class="lnkSq" style="animation-delay:0.28s" x="268" y="18" width="9" height="9" rx="2" fill="#E1141A"/>
-    <rect class="lnkSq" style="animation-delay:0.38s" x="268" y="31" width="9" height="9" rx="2" fill="#F08A80"/>
-  
+  <g clip-path="url(#pillClip)">
+    <rect class="auraRing" x="-40" y="-150" width="380" height="384" fill="url(#auraGrad)"/>
+  </g>
+  <rect x="3" y="3" width="294" height="78" rx="39" fill="#FBF3EC"/>
+  <rect x="3" y="3" width="294" height="78" rx="39" fill="url(#innerSheen)" stroke="#1E0B0C" stroke-opacity="0.08" stroke-width="1"/>
+  <circle cx="87.8" cy="42.0" r="29" fill="url(#iconAura)"/>
+  <g transform="translate(70.8, 25.0) scale(1.4167)" style="color:#E1141A"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.2"/><path d="M8 10.5v6"/><circle cx="8" cy="7.5" r="0.6" fill="currentColor" stroke="none"/><path d="M12 16.5v-6m0 2c0-1.4 1.1-2.3 2.5-2.3 1.4 0 2 1 2 2.4v3.9"/></g></g>
+  <text x="118.8" y="50" font-size="22" font-weight="700" fill="#1E0B0C" letter-spacing="-0.4">LinkedIn</text>
 </svg>

@@ -1229,44 +1229,121 @@ async function renderProject(mode, project, index) {
   });
 }
 
-// ── 8. LINK BUTTON CARD (296 x 92) ───────────────────────────────────────────
+// ── 8. LINK BUTTON CARD (readme-aura pill style: 300 x 84) ───────────────────
 async function renderLink(mode, link, index) {
   const t = config.theme[mode];
-  const width = 296;
-  const height = 92;
-  const textSample = `${link.label}${link.handle}`;
-  const fontCss = await buildFontCss(textSample);
+  const width = 300;
+  const height = 84;
+  const rx = height / 2;
+  const border = 3;
+  const innerBg = mode === 'dark' ? '#111111' : t.card;
+  const innerFg = mode === 'dark' ? '#FBF3EC' : t.text;
+  const glowColor = mode === 'dark' ? '#FF5A5E' : '#E1141A';
 
+  const label = link.label;
+  const fontCss = await buildFontCss(label);
+
+  // Measure icon + text group to center them cleanly inside the pill
+  const iconSize = 34;
+  const gap = 14;
+  const estTextW = label.length * 13.8;
+  const groupW = iconSize + gap + estTextW;
+  const startX = (width - groupW) / 2;
+  const iconX = startX;
+  const iconY = (height - iconSize) / 2;
+  const textX = startX + iconSize + gap;
+  const textY = height / 2 + 8;
+
+  const isDark = mode === 'dark';
+
+  let iconMarkup;
+  if (link.icon === 'logo') {
+    const logoRel = config.avatar?.[mode] || config.avatar?.light;
+    const logoPath = path.join(ROOT_DIR, logoRel);
+    const pngBuf = await sharp(logoPath)
+      .resize(128, 128, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .png()
+      .toBuffer();
+    iconMarkup = `<image href="data:image/png;base64,${pngBuf.toString('base64')}" x="${iconX.toFixed(1)}" y="${iconY.toFixed(1)}" width="${iconSize}" height="${iconSize}" preserveAspectRatio="xMidYMid meet"/>`;
+  } else {
+    iconMarkup = getIconMarkup(link.icon, iconSize, iconX, iconY, isDark ? glowColor : t.accent);
+  }
+  const stops = isDark
+    ? [
+        ['0%', '#ffffff'],
+        ['12%', '#140A0B'],
+        ['48%', '#eeeeee'],
+        ['60%', '#FF5A5E'],
+        ['78%', '#140A0B'],
+        ['100%', '#666666'],
+      ]
+    : [
+        ['0%', '#1E0B0C'],
+        ['14%', '#FBF3EC'],
+        ['48%', '#C9B2AC'],
+        ['60%', '#E1141A'],
+        ['78%', '#FBF3EC'],
+        ['100%', '#8A6F6B'],
+      ];
+
+  const defs = `
+    <clipPath id="pillClip">
+      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${rx - 1}"/>
+    </clipPath>
+    <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      ${stops.map(([offset, color]) => `<stop offset="${offset}" stop-color="${color}"/>`).join('')}
+    </linearGradient>
+    <radialGradient id="iconAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${glowColor}" stop-opacity="${isDark ? '0.42' : '0.20'}"/>
+      <stop offset="100%" stop-color="${glowColor}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="innerSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="${isDark ? '0.09' : '0.45'}"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="${isDark ? '0.22' : '0.04'}"/>
+    </linearGradient>
+  `;
+
+  const delay = (index * -1.4).toFixed(2);
   const css = `
-    .lnkSq {
-      animation: lnkPop 11s ease infinite;
+    .auraRing {
+      transform-origin: ${width / 2}px ${height / 2}px;
+      animation: auraSpin 7s linear infinite;
+      animation-delay: ${delay}s;
     }
-    @keyframes lnkPop {
-      0%, 4% { opacity: 0.35; }
-      14%, 86% { opacity: 1; }
-      95%, 100% { opacity: 0.35; }
+    @keyframes auraSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .auraRing {
+        animation: none !important;
+        transform: rotate(22deg);
+      }
     }
   `;
 
-  const delay = (index * 0.14).toFixed(2);
-  const body = `
-    <rect x="20" y="21" width="50" height="50" rx="10" fill="${t.squares[0]}" stroke="${t.border}" stroke-width="1"/>
-    ${getIconMarkup(link.icon, 26, 32, 33, t.accent)}
-    <text x="86" y="42" font-size="16" font-weight="700" fill="${t.text}">${esc(link.label)}</text>
-    <text x="86" y="62" font-size="12" fill="${t.muted}">${esc(link.handle)}</text>
-    <rect class="lnkSq" style="animation-delay:${delay}s" x="${width - 28}" y="18" width="9" height="9" rx="2" fill="${t.squares[3]}"/>
-    <rect class="lnkSq" style="animation-delay:${(Number(delay) + 0.1).toFixed(2)}s" x="${width - 28}" y="31" width="9" height="9" rx="2" fill="${t.squares[2]}"/>
-  `;
-
-  return wrapSvg({
-    width,
-    height,
-    title: `${link.label} (${link.handle})`,
-    mode,
-    fontCss,
-    css,
-    body,
-  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(`${link.label} (${link.handle})`)}">
+  <title>${esc(`${link.label} (${link.handle})`)}</title>
+  <defs>
+    ${defs}
+  </defs>
+  <style>
+    ${fontCss}
+    svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ${css}
+  </style>
+  <g clip-path="url(#pillClip)">
+    <rect class="auraRing" x="-40" y="-150" width="${width + 80}" height="${height + 300}" fill="url(#auraGrad)"/>
+  </g>
+  <rect x="${border}" y="${border}" width="${width - border * 2}" height="${height - border * 2}" rx="${rx - border}" fill="${innerBg}"/>
+  <rect x="${border}" y="${border}" width="${width - border * 2}" height="${height - border * 2}" rx="${rx - border}" fill="url(#innerSheen)" stroke="${isDark ? '#ffffff' : '#1E0B0C'}" stroke-opacity="${isDark ? '0.14' : '0.08'}" stroke-width="1"/>
+  <circle cx="${(iconX + iconSize / 2).toFixed(1)}" cy="${(height / 2).toFixed(1)}" r="29" fill="url(#iconAura)"/>
+  ${iconMarkup}
+  <text x="${textX.toFixed(1)}" y="${textY}" font-size="22" font-weight="700" fill="${innerFg}" letter-spacing="-0.4">${esc(label)}</text>
+</svg>
+`;
 }
 
 // ── 9. FOOTER CARD (1280 x 96) ───────────────────────────────────────────────
@@ -1373,18 +1450,13 @@ ${pictureTag('streak', 'Contribution Calendar and Streak', '100%')}
 
 ${pictureTag('projects-heading', 'Selected Projects', '100%')}
 
-<a href="${esc(p[0].url)}">${pictureTag('project-1', `${p[0].name} — ${p[0].description}`, '49%')}</a>
-<a href="${esc(p[1].url)}">${pictureTag('project-2', `${p[1].name} — ${p[1].description}`, '49%')}</a>
+<a href="${esc(p[0].url)}">${pictureTag('project-1', `${p[0].name} — ${p[0].description}`, '49%')}</a><a href="${esc(p[1].url)}">${pictureTag('project-2', `${p[1].name} — ${p[1].description}`, '49%')}</a>
 
-<a href="${esc(p[2].url)}">${pictureTag('project-3', `${p[2].name} — ${p[2].description}`, '49%')}</a>
-<a href="${esc(p[3].url)}">${pictureTag('project-4', `${p[3].name} — ${p[3].description}`, '49%')}</a>
+<a href="${esc(p[2].url)}">${pictureTag('project-3', `${p[2].name} — ${p[2].description}`, '49%')}</a><a href="${esc(p[3].url)}">${pictureTag('project-4', `${p[3].name} — ${p[3].description}`, '49%')}</a>
 
 <br/>
 
-<a href="${esc(l[0].url)}">${pictureTag('link-1', `${l[0].label} — ${l[0].handle}`, '23%')}</a>
-<a href="${esc(l[1].url)}">${pictureTag('link-2', `${l[1].label} — ${l[1].handle}`, '23%')}</a>
-<a href="${esc(l[2].url)}">${pictureTag('link-3', `${l[2].label} — ${l[2].handle}`, '23%')}</a>
-<a href="${esc(l[3].url)}">${pictureTag('link-4', `${l[3].label} — ${l[3].handle}`, '23%')}</a>
+<p align="center"><a href="${esc(l[0].url)}">${pictureTag('link-1', `${l[0].label} — ${l[0].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[1].url)}">${pictureTag('link-2', `${l[1].label} — ${l[1].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[2].url)}">${pictureTag('link-3', `${l[2].label} — ${l[2].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[3].url)}">${pictureTag('link-4', `${l[3].label} — ${l[3].handle}`, '23%')}</a></p>
 
 <br/>
 
