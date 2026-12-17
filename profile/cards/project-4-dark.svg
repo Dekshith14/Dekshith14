@@ -29,6 +29,13 @@
       10%, 86% { opacity: 1; transform: translateY(0); }
       95%, 100% { opacity: 0; transform: translateY(-4px); }
     }
+    .pInd {
+      animation: indPulse 3.6s ease-in-out infinite;
+    }
+    @keyframes indPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -42,6 +49,12 @@
     <g class="cardIn" style="animation-delay:0.48s">
       <rect x="28" y="26" width="12" height="12" rx="2.5" fill="#5A0D12"/>
       <text x="50" y="38" font-size="18.5" font-weight="700" fill="#FBF3EC">Meritex</text>
+      <g transform="translate(564, 24)">
+        <rect class="pInd" style="animation-delay:0s" x="0" y="0" width="6" height="6" rx="1.5" fill="#FF5A5E"/>
+        <rect class="pInd" style="animation-delay:0.4s" x="8" y="0" width="6" height="6" rx="1.5" fill="#9A1218"/>
+        <rect class="pInd" style="animation-delay:0.8s" x="0" y="8" width="6" height="6" rx="1.5" fill="#5A0D12"/>
+        <rect class="pInd" style="animation-delay:1.2s" x="8" y="8" width="6" height="6" rx="1.5" fill="#E1141A"/>
+      </g>
       <text x="602" y="38" text-anchor="end" font-size="16" font-weight="700" fill="#FF5A5E">↗</text>
 
       <text x="28" y="69" font-size="13.5" fill="#A98F8B">Aptitude assessment platform with automated evaluation,</text><text x="28" y="91" font-size="13.5" fill="#A98F8B">randomization…</text>

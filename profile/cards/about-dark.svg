@@ -24,31 +24,31 @@
     .branchLine {
       stroke-dasharray: 144;
       stroke-dashoffset: 0;
-      animation: drawBranch 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: drawBranch 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes drawBranch {
       0%, 4% { stroke-dashoffset: 144; }
-      22%, 85% { stroke-dashoffset: 0; }
-      95%, 100% { stroke-dashoffset: 144; }
+      26%, 72% { stroke-dashoffset: 0; }
+      86%, 100% { stroke-dashoffset: 144; }
     }
     .commitRow {
-      animation: commitIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: commitIn 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes commitIn {
-      0%, 5% { opacity: 0; transform: translateX(-10px); }
-      14%, 85% { opacity: 1; transform: translateX(0); }
-      94%, 100% { opacity: 0; transform: translateX(8px); }
+      0%, 5% { opacity: 0; transform: translateX(-14px); }
+      18%, 72% { opacity: 1; transform: translateX(0); }
+      85%, 100% { opacity: 0; transform: translateX(10px); }
     }
     .headNode {
       transform-box: fill-box;
       transform-origin: center;
-      animation: headPulse 12s ease infinite;
+      animation: headPulse 8s ease infinite;
     }
     @keyframes headPulse {
-      0%, 10% { opacity: 0; transform: scale(0.5); }
-      16%, 45% { opacity: 1; transform: scale(1.12); }
-      52%, 85% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0; transform: scale(0.5); }
+      0%, 10% { opacity: 0; transform: scale(0.4); }
+      18%, 45% { opacity: 1; transform: scale(1.22); }
+      54%, 72% { opacity: 1; transform: scale(1); }
+      85%, 100% { opacity: 0; transform: scale(0.4); }
     }
   
     @media (prefers-reduced-motion: reduce) {

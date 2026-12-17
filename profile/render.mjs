@@ -232,12 +232,22 @@ const FALLBACK_ICONS = {
   globe: `<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></g>`,
 };
 
-function getIconMarkup(slug, size, x, y, color) {
+function getIconMarkup(slug, size, x, y, color, { brandColor = false, isDark = false } = {}) {
   const key = slug ? 'si' + slug[0].toUpperCase() + slug.slice(1) : '';
   const icon = key && simpleIcons[key];
   if (icon?.path) {
+    let fill = color;
+    if (brandColor && icon.hex) {
+      const hex = `#${icon.hex}`;
+      // Ensure very dark brand icons (e.g. Next.js, Vercel, Prisma) stay legible in dark mode
+      const r = parseInt(icon.hex.slice(0, 2), 16);
+      const g = parseInt(icon.hex.slice(2, 4), 16);
+      const b = parseInt(icon.hex.slice(4, 6), 16);
+      const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      fill = isDark && luma < 45 ? '#FBF3EC' : hex;
+    }
     const scale = size / 24;
-    return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="${color}"/></g>`;
+    return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="${fill}"/></g>`;
   }
   const fallback = FALLBACK_ICONS[slug] || FALLBACK_ICONS.globe;
   const scale = size / 24;
@@ -406,18 +416,14 @@ async function renderHeader(mode, logoCells) {
   const logoX0 = 48;
   const logoY0 = Math.round((height - (40 * logoStep - logoGap)) / 2);
 
-  // Subtle decorative border frame behind logo
-  const logoFramePad = 14;
-  const logoSizePx = 40 * logoStep - logoGap;
-
-  let logoRects = `<rect x="${logoX0 - logoFramePad}" y="${logoY0 - logoFramePad}" width="${logoSizePx + logoFramePad * 2}" height="${logoSizePx + logoFramePad * 2}" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>`;
+  let logoRects = '';
 
   // Group cells into wave bands for smooth CSS ripple without 1600 distinct keyframe rules
   for (const c of logoCells) {
     const px = logoX0 + c.x * logoStep;
     const py = logoY0 + c.y * logoStep;
     if (c.kind === 'empty') {
-      logoRects += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${logoCell}" height="${logoCell}" rx="1.6" fill="${t.squares[0]}" opacity="0.42"/>`;
+      logoRects += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${logoCell}" height="${logoCell}" rx="1.6" fill="${t.squares[0]}" opacity="0.22"/>`;
       continue;
     }
     const palette = c.kind === 'accent' ? t.logoAccent : t.logoNeutral;
@@ -466,7 +472,7 @@ async function renderHeader(mode, logoCells) {
       const isName = bitmap[r][c];
       const bgLevel = rng() > 0.72 ? 2 : rng() > 0.38 ? 1 : 0;
       const baseFill = t.squares[bgLevel];
-      const delay = (0.15 + c * 0.022 + r * 0.012).toFixed(3);
+      const delay = (0.1 + c * 0.032 + r * 0.018).toFixed(3);
 
       // Background square (starts as random contribution graph, fades softly during reveal)
       nameGridRects += `<rect class="bgq" style="animation-delay:${delay}s" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" rx="2.6" fill="${baseFill}"/>`;
@@ -503,47 +509,47 @@ async function renderHeader(mode, logoCells) {
     .lp {
       transform-box: fill-box;
       transform-origin: center;
-      animation: logoPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: logoPop 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes logoPop {
-      0%, 2% { opacity: 0.12; transform: scale(0.45); }
-      10%, 84% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0.12; transform: scale(0.45); }
+      0%, 4% { opacity: 0.06; transform: scale(0.25); }
+      16%, 72% { opacity: 1; transform: scale(1); }
+      84%, 100% { opacity: 0.06; transform: scale(0.25); }
     }
     .nmq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: nameLight 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: nameLight 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes nameLight {
-      0%, 6% { opacity: 0; transform: scale(0.4); }
-      14%, 84% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.4); }
+      0%, 8% { opacity: 0; transform: scale(0.25); }
+      20%, 72% { opacity: 1; transform: scale(1); }
+      84%, 100% { opacity: 0; transform: scale(0.25); }
     }
     .bgq {
-      animation: bgDim 12s ease infinite;
+      animation: bgDim 8s ease infinite;
     }
     @keyframes bgDim {
-      0%, 8% { opacity: 0.95; }
-      18%, 84% { opacity: 0.36; }
-      94%, 100% { opacity: 0.95; }
+      0%, 10% { opacity: 0.92; }
+      24%, 72% { opacity: 0.14; }
+      86%, 100% { opacity: 0.92; }
     }
     .sweep {
-      animation: sweepMove 12s ease-in-out infinite;
+      animation: sweepMove 8s ease-in-out infinite;
     }
     @keyframes sweepMove {
-      0%, 26% { transform: translateX(-260px); opacity: 0; }
-      30% { opacity: 1; }
-      52% { transform: translateX(${(gridW + 220).toFixed(0)}px); opacity: 1; }
-      56%, 100% { transform: translateX(${(gridW + 220).toFixed(0)}px); opacity: 0; }
+      0%, 28% { transform: translateX(-260px); opacity: 0; }
+      34% { opacity: 1; }
+      60% { transform: translateX(${(gridW + 220).toFixed(0)}px); opacity: 1; }
+      66%, 100% { transform: translateX(${(gridW + 220).toFixed(0)}px); opacity: 0; }
     }
     .fadeMeta {
-      animation: metaIn 12s ease infinite;
+      animation: metaIn 8s ease infinite;
     }
     @keyframes metaIn {
       0%, 10% { opacity: 0; transform: translateY(8px); }
-      20%, 84% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+      22%, 72% { opacity: 1; transform: translateY(0); }
+      85%, 100% { opacity: 0; transform: translateY(6px); }
     }
   `;
 
@@ -556,7 +562,6 @@ async function renderHeader(mode, logoCells) {
       <text x="${rightAreaX + 28}" y="54" font-size="11.5" font-weight="700" fill="${t.muted}" letter-spacing="1.2">${esc(eyebrow)}</text>
     </g>
 
-    <rect x="${gridX0 - 12}" y="${gridY0 - 12}" width="${(gridW + 24).toFixed(1)}" height="${(gridH + 24).toFixed(1)}" rx="10" fill="${t.card}" stroke="${t.border}" stroke-width="1"/>
     ${nameGridRects}
     <g clip-path="url(#nameClip)">
       <rect class="sweep" x="${gridX0}" y="${gridY0}" width="180" height="${gridH.toFixed(1)}" fill="url(#sweepGrad)"/>
@@ -619,31 +624,31 @@ async function renderAbout(mode) {
     .branchLine {
       stroke-dasharray: ${lineLen};
       stroke-dashoffset: 0;
-      animation: drawBranch 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: drawBranch 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes drawBranch {
       0%, 4% { stroke-dashoffset: ${lineLen}; }
-      22%, 85% { stroke-dashoffset: 0; }
-      95%, 100% { stroke-dashoffset: ${lineLen}; }
+      26%, 72% { stroke-dashoffset: 0; }
+      86%, 100% { stroke-dashoffset: ${lineLen}; }
     }
     .commitRow {
-      animation: commitIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: commitIn 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes commitIn {
-      0%, 5% { opacity: 0; transform: translateX(-10px); }
-      14%, 85% { opacity: 1; transform: translateX(0); }
-      94%, 100% { opacity: 0; transform: translateX(8px); }
+      0%, 5% { opacity: 0; transform: translateX(-14px); }
+      18%, 72% { opacity: 1; transform: translateX(0); }
+      85%, 100% { opacity: 0; transform: translateX(10px); }
     }
     .headNode {
       transform-box: fill-box;
       transform-origin: center;
-      animation: headPulse 12s ease infinite;
+      animation: headPulse 8s ease infinite;
     }
     @keyframes headPulse {
-      0%, 10% { opacity: 0; transform: scale(0.5); }
-      16%, 45% { opacity: 1; transform: scale(1.12); }
-      52%, 85% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0; transform: scale(0.5); }
+      0%, 10% { opacity: 0; transform: scale(0.4); }
+      18%, 45% { opacity: 1; transform: scale(1.22); }
+      54%, 72% { opacity: 1; transform: scale(1); }
+      85%, 100% { opacity: 0; transform: scale(0.4); }
     }
   `;
 
@@ -703,8 +708,8 @@ async function renderStack(mode) {
   const tileH = 124;
   const startY = 74;
 
-  const heading = 'STACK // TOOLS & TECHNOLOGIES';
-  const countText = `${items.length} tiles`;
+  const heading = 'stack';
+  const countText = `ls ~/stack | wc -l   ${items.length}`;
   const textSample = heading + countText + items.map((s) => s.name).join('');
   const fontCss = await buildFontCss(textSample);
 
@@ -712,12 +717,12 @@ async function renderStack(mode) {
     .tile {
       transform-box: fill-box;
       transform-origin: center;
-      animation: tileFlip 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: tileFlip 8.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes tileFlip {
-      0%, 2% { opacity: 0; transform: scaleX(0.08) scaleY(0.92); }
-      10%, 86% { opacity: 1; transform: scaleX(1) scaleY(1); }
-      95%, 100% { opacity: 0; transform: scaleX(0.08) scaleY(0.92); }
+      0%, 2% { opacity: 0; transform: scaleX(0.06) scaleY(0.9); }
+      14%, 74% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      86%, 100% { opacity: 0; transform: scaleX(0.06) scaleY(0.9); }
     }
   `;
 
@@ -734,7 +739,7 @@ async function renderStack(mode) {
       <g class="tile" style="animation-delay:${delay}s">
         <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tileW.toFixed(1)}" height="${tileH}" rx="10" fill="${t.squares[0]}" stroke="${t.border}" stroke-width="1.2"/>
         <rect x="${(x + tileW - 18).toFixed(1)}" y="${(y + 10).toFixed(1)}" width="8" height="8" rx="2" fill="${badgeColor}"/>
-        ${getIconMarkup(item.icon, 38, x + (tileW - 38) / 2, y + 28, t.text)}
+        ${getIconMarkup(item.icon, 38, x + (tileW - 38) / 2, y + 28, t.text, { brandColor: true, isDark: mode === 'dark' })}
         <text x="${(x + tileW / 2).toFixed(1)}" y="${(y + 98).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="${t.text}">${esc(item.name)}</text>
       </g>
     `;
@@ -792,20 +797,20 @@ async function renderStats(mode, data) {
 
   const css = `
     .blk {
-      animation: blockDrop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: blockDrop 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes blockDrop {
       0%, 2% { opacity: 0; transform: translateY(-28px); }
-      11%, 85% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(14px); }
+      14%, 74% { opacity: 1; transform: translateY(0); }
+      86%, 100% { opacity: 0; transform: translateY(14px); }
     }
     .valTxt {
-      animation: valFade 12s ease infinite;
+      animation: valFade 8s ease infinite;
     }
     @keyframes valFade {
       0%, 10% { opacity: 0; transform: translateY(-8px); }
-      19%, 85% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; }
+      22%, 74% { opacity: 1; transform: translateY(0); }
+      86%, 100% { opacity: 0; }
     }
   `;
 
@@ -908,12 +913,12 @@ async function renderLanguages(mode, data) {
     .lq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: langPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: langPop 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes langPop {
-      0%, 2% { opacity: 0.15; transform: scale(0.4); }
-      10%, 86% { opacity: 1; transform: scale(1); }
-      95%, 100% { opacity: 0.15; transform: scale(0.4); }
+      0%, 2% { opacity: 0.1; transform: scale(0.3); }
+      14%, 74% { opacity: 1; transform: scale(1); }
+      86%, 100% { opacity: 0.1; transform: scale(0.3); }
     }
   `;
 
@@ -1044,22 +1049,22 @@ async function renderStreak(mode, data) {
     .calq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: calIn 14s ease infinite;
+      animation: calIn 9.5s ease infinite;
     }
     @keyframes calIn {
-      0%, 2% { opacity: 0.1; transform: scale(0.5); }
-      10%, 88% { opacity: 1; transform: scale(1); }
-      96%, 100% { opacity: 0.1; transform: scale(0.5); }
+      0%, 2% { opacity: 0.08; transform: scale(0.4); }
+      14%, 76% { opacity: 1; transform: scale(1); }
+      88%, 100% { opacity: 0.08; transform: scale(0.4); }
     }
     .strq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: streakGlow 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: streakGlow 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes streakGlow {
-      0%, 10% { opacity: 0; transform: scale(0.6); }
-      18%, 88% { opacity: 1; transform: scale(1); }
-      96%, 100% { opacity: 0; transform: scale(0.6); }
+      0%, 14% { opacity: 0; transform: scale(0.5); }
+      24%, 76% { opacity: 1; transform: scale(1); }
+      88%, 100% { opacity: 0; transform: scale(0.5); }
     }
   `;
 
@@ -1112,8 +1117,8 @@ async function renderProjectsHeading(mode) {
   const t = config.theme[mode];
   const width = 1280;
   const height = 68;
-  const leftText = 'PROJECTS // SELECTED WORK';
-  const rightText = 'click any card to open';
+  const leftText = 'projects';
+  const rightText = 'gh repo list --pinned';
   const fontCss = await buildFontCss(leftText + rightText);
 
   const css = `
@@ -1170,6 +1175,13 @@ async function renderProject(mode, project, index) {
       10%, 86% { opacity: 1; transform: translateY(0); }
       95%, 100% { opacity: 0; transform: translateY(-4px); }
     }
+    .pInd {
+      animation: indPulse 3.6s ease-in-out infinite;
+    }
+    @keyframes indPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
   `;
 
   const delay = (index * 0.16).toFixed(2);
@@ -1200,6 +1212,12 @@ async function renderProject(mode, project, index) {
     <g class="cardIn" style="animation-delay:${delay}s">
       <rect x="28" y="26" width="12" height="12" rx="2.5" fill="${accentColor}"/>
       <text x="50" y="38" font-size="18.5" font-weight="700" fill="${t.text}">${esc(project.name)}</text>
+      <g transform="translate(${width - 66}, 24)">
+        <rect class="pInd" style="animation-delay:0s" x="0" y="0" width="6" height="6" rx="1.5" fill="${t.squares[4]}"/>
+        <rect class="pInd" style="animation-delay:0.4s" x="8" y="0" width="6" height="6" rx="1.5" fill="${t.squares[2]}"/>
+        <rect class="pInd" style="animation-delay:0.8s" x="0" y="8" width="6" height="6" rx="1.5" fill="${t.squares[1]}"/>
+        <rect class="pInd" style="animation-delay:1.2s" x="8" y="8" width="6" height="6" rx="1.5" fill="${t.squares[3]}"/>
+      </g>
       <text x="${width - 28}" y="38" text-anchor="end" font-size="16" font-weight="700" fill="${t.accent}">↗</text>
 
       ${lines
@@ -1366,20 +1384,20 @@ async function renderFooter(mode) {
     .fq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: footFill 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: footFill 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes footFill {
-      0%, 4% { opacity: 0.15; transform: scale(0.5); }
-      14%, 84% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0.15; transform: scale(0.5); }
+      0%, 4% { opacity: 0.12; transform: scale(0.4); }
+      18%, 74% { opacity: 1; transform: scale(1); }
+      86%, 100% { opacity: 0.12; transform: scale(0.4); }
     }
     .doneMsg {
-      animation: doneReveal 11s ease infinite;
+      animation: doneReveal 7.5s ease infinite;
     }
     @keyframes doneReveal {
-      0%, 26% { opacity: 0; transform: translateX(-6px); }
-      34%, 84% { opacity: 1; transform: translateX(0); }
-      94%, 100% { opacity: 0; }
+      0%, 28% { opacity: 0; transform: translateX(-6px); }
+      38%, 74% { opacity: 1; transform: translateX(0); }
+      86%, 100% { opacity: 0; }
     }
   `;
 
@@ -1412,13 +1430,9 @@ async function renderFooter(mode) {
   });
 }
 
-// ── README GENERATOR ─────────────────────────────────────────────────────────
-function pictureTag(baseName, alt, widthAttr) {
-  return `<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg" />
-    <img src="profile/cards/${baseName}-light.svg" alt="${esc(alt)}" width="${widthAttr}" />
-  </picture>`;
+// ── README GENERATOR (dark-only default) ──────────────────────────────────────
+function cardImg(baseName, alt, widthAttr) {
+  return `<img src="profile/cards/${baseName}-dark.svg" alt="${esc(alt)}" width="${widthAttr}" />`;
 }
 
 function buildReadme() {
@@ -1427,40 +1441,40 @@ function buildReadme() {
 
   return `<div align="center">
 
-${pictureTag('header', `${config.fullName} — ${config.role}`, '100%')}
+${cardImg('header', `${config.fullName} — ${config.role}`, '100%')}
 
 <br/>
 
-${pictureTag('about', 'About — git log graph', '100%')}
+${cardImg('about', 'About — git log graph', '100%')}
 
 <br/>
 
-${pictureTag('stack', 'Tech Stack', '100%')}
+${cardImg('stack', 'Tech Stack', '100%')}
 
 <br/>
 
-${pictureTag('stats', 'GitHub Stats', '49%')}
-${pictureTag('languages', 'Top Languages', '49%')}
+${cardImg('stats', 'GitHub Stats', '49%')}
+${cardImg('languages', 'Top Languages', '49%')}
 
 <br/>
 
-${pictureTag('streak', 'Contribution Calendar and Streak', '100%')}
+${cardImg('streak', 'Contribution Calendar and Streak', '100%')}
 
 <br/>
 
-${pictureTag('projects-heading', 'Selected Projects', '100%')}
+${cardImg('projects-heading', 'Selected Projects', '100%')}
 
-<a href="${esc(p[0].url)}">${pictureTag('project-1', `${p[0].name} — ${p[0].description}`, '49%')}</a><a href="${esc(p[1].url)}">${pictureTag('project-2', `${p[1].name} — ${p[1].description}`, '49%')}</a>
+<a href="${esc(p[0].url)}">${cardImg('project-1', `${p[0].name} — ${p[0].description}`, '49%')}</a><a href="${esc(p[1].url)}">${cardImg('project-2', `${p[1].name} — ${p[1].description}`, '49%')}</a>
 
-<a href="${esc(p[2].url)}">${pictureTag('project-3', `${p[2].name} — ${p[2].description}`, '49%')}</a><a href="${esc(p[3].url)}">${pictureTag('project-4', `${p[3].name} — ${p[3].description}`, '49%')}</a>
-
-<br/>
-
-<p align="center"><a href="${esc(l[0].url)}">${pictureTag('link-1', `${l[0].label} — ${l[0].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[1].url)}">${pictureTag('link-2', `${l[1].label} — ${l[1].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[2].url)}">${pictureTag('link-3', `${l[2].label} — ${l[2].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[3].url)}">${pictureTag('link-4', `${l[3].label} — ${l[3].handle}`, '23%')}</a></p>
+<a href="${esc(p[2].url)}">${cardImg('project-3', `${p[2].name} — ${p[2].description}`, '49%')}</a><a href="${esc(p[3].url)}">${cardImg('project-4', `${p[3].name} — ${p[3].description}`, '49%')}</a>
 
 <br/>
 
-${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
+<p align="center"><a href="${esc(l[0].url)}">${cardImg('link-1', `${l[0].label} — ${l[0].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[1].url)}">${cardImg('link-2', `${l[1].label} — ${l[1].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[2].url)}">${cardImg('link-3', `${l[2].label} — ${l[2].handle}`, '23%')}</a>&#160;&#160;<a href="${esc(l[3].url)}">${cardImg('link-4', `${l[3].label} — ${l[3].handle}`, '23%')}</a></p>
+
+<br/>
+
+${cardImg('footer', 'git push origin main — Everything up-to-date', '100%')}
 
 </div>
 `;
@@ -1474,8 +1488,16 @@ console.log(
 
 await fs.mkdir(CARDS_DIR, { recursive: true });
 
+// Remove any stale light-theme SVGs
+const existing = await fs.readdir(CARDS_DIR);
+await Promise.all(
+  existing
+    .filter((f) => f.endsWith('-light.svg'))
+    .map((f) => fs.unlink(path.join(CARDS_DIR, f)))
+);
+
 const written = [];
-for (const mode of ['light', 'dark']) {
+for (const mode of ['dark']) {
   const logoCells = await readLogoGrid(mode);
 
   const outputs = [
